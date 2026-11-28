@@ -1710,7 +1710,12 @@ export default function App({ caps }: { caps: Capabilities }) {
                   )}
                   {allCommitted && !submitting && (
                     <p className="gate-note">
-                      Every copy is committed. Revoke the signing session above once you are done migrating.
+                      Every copy is committed. Revoke the signing session above once you are done migrating. For new
+                      data after the migration, use{' '}
+                      <a href="https://github.com/filecoin-project/filecoin-pin" rel="noreferrer" target="_blank">
+                        Filecoin Pin
+                      </a>
+                      .
                     </p>
                   )}
                 </>

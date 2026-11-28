@@ -36,6 +36,7 @@ run outgrows the tab, `ipfs2foc serve` runs the same console against a
 - [How it works](#how-it-works)
 - [Network gas and payments](#network-gas-and-payments)
 - [State](#state)
+- [After the migration](#after-the-migration)
 - [Scope and limits](#scope-and-limits)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
@@ -326,6 +327,11 @@ hash). A run resumes from here; re-running computes only CIDs that are not yet
 `done` and retries failures. Tables: `pieces`, `sub_pieces`,
 `sub_piece_members`, `uploads`, plus `aggregates` and `aggregate_members` for
 the [legacy pull path](docs/advanced.md).
+
+## After the migration
+
+The migration is complete when `ipfs2foc report` reconciles your local run with the on-chain data set.
+Use [Filecoin Pin](https://github.com/filecoin-project/filecoin-pin) to store new data on Filecoin Onchain Cloud.
 
 ## Scope and limits
 
