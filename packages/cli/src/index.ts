@@ -51,6 +51,8 @@ import { recordCommandRun, recordUploadOutcome } from './telemetry.ts'
 import { log, parseCidList, parsePositiveInt, parseSize } from './util.ts'
 
 const DEFAULT_DB = './migrate.db'
+const POST_MIGRATION_GUIDANCE =
+  'For new data after the migration, use Filecoin Pin: https://github.com/filecoin-project/filecoin-pin'
 
 /**
  * The provider-pull ingress paths (redirect-serve, serve --ingress,
@@ -593,6 +595,7 @@ async function cmdReport(argv: string[]): Promise<void> {
       log(`warning: ${report.ipni.notAnnounced} CID(s) not announced to IPNI in the sample`)
       process.exitCode = process.exitCode ?? 2
     }
+    if (!values.json && !process.exitCode) log(POST_MIGRATION_GUIDANCE)
   } finally {
     db.close()
   }
@@ -838,6 +841,8 @@ async function cmdUpload(argv: string[]): Promise<void> {
           `; re-run to retry, inspect with status --json`
       )
       process.exitCode = 1
+    } else {
+      log(POST_MIGRATION_GUIDANCE)
     }
   } finally {
     db.close()
